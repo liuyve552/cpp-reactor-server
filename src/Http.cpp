@@ -147,11 +147,13 @@ std::string StaticFileService::resolvePath(const std::string& requestPath, bool&
     std::filesystem::path relative = std::filesystem::path(decoded).relative_path().lexically_normal();
     std::filesystem::path candidate = (root / relative).lexically_normal();
 
-    const std::string rootText = root.string();
-    const std::string candidateText = candidate.string();
-    if (candidateText != rootText && candidateText.compare(0, rootText.size() + 1, rootText + "/") != 0) {
+    std::filesystem::path relativeToRoot = candidate.lexically_relative(root);
+    std::string relativeText = relativeToRoot.generic_string();
+    if (relativeText.empty() || relativeText == ".." || relativeText.rfind("../", 0) == 0) {
         return {};
     }
+
+    const std::string candidateText = candidate.string();
 
     ok = true;
     return candidateText;
