@@ -1,0 +1,10 @@
+Pressure test status: not executed on this host.
+
+Reason: the current machine is Windows without WSL installed, while this project intentionally uses Linux-only APIs: epoll, eventfd, and timerfd. The pressure test script is included at tests/pressure_test.sh and should be run under Linux or WSL after building.
+
+Command to collect real results:
+  bash tests/pressure_test.sh
+
+Expected result fields:
+  wrk: Requests/sec, latency distribution, transfer/sec
+  ab: Requests per second, time per request, percentile latency table

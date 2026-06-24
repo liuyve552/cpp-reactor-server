@@ -1,0 +1,4 @@
+build/
+*.log
+tests/results/pressure_*.txt
+!tests/results/pressure_NOT_RUN.txt
